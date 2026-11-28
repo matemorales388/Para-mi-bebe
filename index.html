@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 15%, #34204f 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 85%, #241b4b 0%, transparent 45%),
+    linear-gradient(145deg, #080b20, #15112e 55%, #080b20);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 550px;
+  padding: 30px 20px;
+}
+
+h1 {
+  color: #ffe0f0;
+  font-size: clamp(48px, 12vw, 75px);
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px #ff8ac7, 0 0 35px #b76cff;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+button {
+  background: linear-gradient(135deg, #ff83bc, #bd78e8);
+  color: white;
+  border: 1px solid #ffd4ed;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 25px #ff83bc66;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.star {
+  position: fixed;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px white;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estrella fugaz */
+.shooting-star {
+  position: fixed;
+  top: 12%;
+  left: -150px;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  box-shadow: 0 0 12px #ffc8e8;
+  transform: rotate(-25deg);
+  animation: shooting 7s linear infinite;
+  animation-delay: 2s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes shooting {
+  0% {
+    left: -150px;
+    top: 15%;
+    opacity: 0;
+  }
+  5% { opacity: 1; }
+  20% {
+    left: 120%;
+    top: 45%;
+    opacity: 0;
+  }
+  100% {
+    left: 120%;
+    top: 45%;
+    opacity: 0;
+  }
+}
+
+/* Corazón de estrellas */
+#heart {
+  display: none;
+  position: relative;
+  width: 230px;
+  height: 210px;
+  margin: 25px auto 5px;
+  animation: heartAppear 1.5s ease;
+}
+
+.heart-star {
+  position: absolute;
+  color: #ffd4ed;
+  text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+  font-size: 17px;
+  animation: heartGlow 1.5s infinite alternate;
+}
+
+@keyframes heartGlow {
+  from { opacity: 0.4; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes heartAppear {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Contador */
+#counter {
+  display: none;
+  margin: 25px auto;
+  padding: 22px 12px;
+  border: 1px solid #eab8f5;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff13, #e7a7ff12);
+  box-shadow: 0 0 25px #c77dff33;
+  backdrop-filter: blur(8px);
+  animation: appear 1s ease;
+}
+
+#counter h2 {
+  color: #ffc9e8;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.time {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.time div {
+  min-width: 65px;
+  padding: 12px 8px;
+  background: #ff83bc20;
+  border: 1px solid #ffb5df77;
+  border-radius: 12px;
+}
+
+.time span {
+  display: block;
+  font-size: 27px;
+  color: #ffe0f0;
+  text-shadow: 0 0 10px #ff83bc;
+}
+
+.time small {
+  display: block;
+  font-size: 10px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+  color: #ffc1df;
+}
+
+#counter p {
+  font-size: 16px;
+  color: #ffe0f0;
+  margin-bottom: 0;
+}
+
+/* Carta */
+#letter {
+  display: none;
+  margin-top: 25px;
+  padding: 25px 18px;
+  border: 1px solid #ffb5d9;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff17, #c77dff12);
+  backdrop-filter: blur(8px);
+  line-height: 1.9;
+  box-shadow: 0 0 25px #ff83bc22;
+  animation: appear 1s ease;
+}
+
+#letter h2 {
+  color: #ffc1df;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="shooting-star"></div>
+
+<div class="container">
+
+  <h1>EMMA</h1>
+
+  <p>
+    Hay millones de estrellas en el universo...
+    <br>
+    Pero ninguna brilla tanto como vos para mí. ✨
+  </p>
+
+  <button onclick="openSurprise()">
+    Abrí tu sorpresa ❤️
+  </button>
+
+  <div id="heart"></div>
+
+  <div id="counter">
+    <h2>Desde que comenzó nuestra historia ❤️</h2>
+
+    <div class="time">
+      <div>
+        <span id="days">0</span>
+        <small>DÍAS</small>
+      </div>
+      <div>
+        <span id="hours">0</span>
+        <small>HORAS</small>
+      </div>
+      <div>
+        <span id="minutes">0</span>
+        <small>MINUTOS</small>
+      </div>
+      <div>
+        <span id="seconds">0</span>
+        <small>SEGUNDOS</small>
+      </div>
+    </div>
+
+    <p>Cada segundo te elijo y te elegiría otra vez, mi amor. 💘</p>
+  </div>
+
+  <div id="letter">
+    <h2>Para vos, Emma ❤️</h2>
+
+    Te quería dar un pequeño detallito, algo que puedas ver
+    y recordar cuando quieras lo especial y única que sos
+    para mí. Te elijo hoy y siempre, mi amor. 💗💗
+
+    <br><br>
+
+    2/11
+  </div>
+
+</div>
+
+<script>
+// Estrellas del cielo
+for (let i = 0; i < 130; i++) {
+  const s = document.createElement('div');
+
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.width = s.style.height =
+    (Math.random() * 3 + 1) + 'px';
+  s.style.animationDelay = Math.random() * 3 + 's';
+
+  document.body.appendChild(s);
+}
+
+// Abrir sorpresa
+function openSurprise() {
+  document.getElementById('letter').style.display = 'block';
+  document.getElementById('heart').style.display = 'block';
+  document.getElementById('counter').style.display = 'block';
+  document.querySelector('button').style.display = 'none';
+
+  createHeart();
+  updateCounter();
+}
+
+// Corazón de estrellas
+function createHeart() {
+  const heart = document.getElementById('heart');
+
+  if (heart.children.length > 0) return;
+
+  const points = [
+    [115,180], [90,160], [65,140], [40,115],
+    [25,90], [30,65], [50,45], [75,45],
+    [95,60], [115,80], [135,60], [155,45],
+    [180,45], [200,65], [205,90], [190,115],
+    [165,140], [140,160], [115,180],
+    [75,85], [155,85], [115,115]
+  ];
+
+  points.forEach((point, index) => {
+    const star = document.createElement('span');
+    star.className = 'heart-star';
+    star.textContent = '✦';
+    star.style.left = point[0] + 'px';
+    star.style.top = point[1] + 'px';
+    star.style.animationDelay = (index * 0.12) + 's';
+    heart.appendChild(star);
+  });
+}
+
+// Contador desde el 2/11/2026 a las 16:15
+function updateCounter() {
+  const startDate = new Date(2026, 10, 2, 16, 15, 0);
+  const now = new Date();
+
+  let difference = Math.max(0, now - startDate);
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+  document.getElementById('seconds').textContent = seconds;
+}
+
+setInterval(updateCounter, 1000);
+
+</script>
+
+</body>
+</html>
