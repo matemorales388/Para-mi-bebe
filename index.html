@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emma ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at bottom, #172044 0%, #080b20 70%, #03040d 100%);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 550px;
+  padding: 30px 20px;
+}
+
+h1 {
+  color: #ffd9ee;
+  font-size: clamp(48px, 12vw, 75px);
+  letter-spacing: 7px;
+  text-shadow: 0 0 25px #ff8ac7;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+button {
+  background: #ff83bc;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 20px #ff83bc88;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#letter {
+  display: none;
+  margin-top: 30px;
+  padding: 25px 18px;
+  border: 1px solid #ffb5d9;
+  border-radius: 20px;
+  background: #ffffff12;
+  backdrop-filter: blur(5px);
+  line-height: 1.9;
+  animation: appear 1s ease;
+}
+
+#letter h2 {
+  color: #ffc1df;
+}
+
+.star {
+  position: fixed;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px white;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estrella fugaz */
+.shooting-star {
+  position: fixed;
+  top: 12%;
+  left: -150px;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  box-shadow: 0 0 12px white;
+  transform: rotate(-25deg);
+  animation: shooting 7s linear infinite;
+  animation-delay: 2s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes shooting {
+  0% {
+    left: -150px;
+    top: 15%;
+    opacity: 0;
+  }
+  5% { opacity: 1; }
+  20% {
+    left: 120%;
+    top: 45%;
+    opacity: 0;
+  }
+  100% {
+    left: 120%;
+    top: 45%;
+    opacity: 0;
+  }
+}
+
+/* Corazón de estrellas */
+#heart {
+  display: none;
+  position: relative;
+  width: 230px;
+  height: 210px;
+  margin: 25px auto 5px;
+  animation: heartAppear 1.5s ease;
+}
+
+.heart-star {
+  position: absolute;
+  color: #ffd4ed;
+  text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+  font-size: 17px;
+  animation: heartGlow 1.5s infinite alternate;
+}
+
+@keyframes heartGlow {
+  from { opacity: 0.4; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes heartAppear {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="shooting-star"></div>
+
+<div class="container">
+
+  <h1>EMMA</h1>
+
+  <p>
+    Hay millones de estrellas en el universo...
+    <br>
+    Pero ninguna brilla tanto como vos para mí. ✨
+  </p>
+
+  <button onclick="openSurprise()">
+    Abrí tu sorpresa ❤️
+  </button>
+
+  <div id="heart"></div>
+
+  <div id="letter">
+    <h2>Para vos, Emma ❤️</h2>
+
+    Quería regalarte algo diferente, algo que pudieras guardar
+    y mirar cada vez que quieras recordar lo especial que sos
+    para mí. Si pudiera elegir una estrella entre todas,
+    te elegiría a vos una y mil veces.
+
+    <br><br>
+
+    Gracias por hacer mis días más lindos.
+
+    <br><br>
+
+    Te amo infinitamente. ❤️
+
+    <br><br>
+
+    2/11
+  </div>
+
+</div>
+
+<script>
+// Estrellas del cielo
+for (let i = 0; i < 130; i++) {
+  const s = document.createElement('div');
+
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.width = s.style.height =
+    (Math.random() * 3 + 1) + 'px';
+  s.style.animationDelay = Math.random() * 3 + 's';
+
+  document.body.appendChild(s);
+}
+
+// Abrir sorpresa y corazón
+function openSurprise() {
+  document.getElementById('letter').style.display = 'block';
+  document.getElementById('heart').style.display = 'block';
+  document.querySelector('button').style.display = 'none';
+
+  createHeart();
+}
+
+// Crear corazón formado por estrellas
+function createHeart() {
+  const heart = document.getElementById('heart');
+
+  if (heart.children.length > 0) return;
+
+  const points = [
+    [115, 180], [90, 160], [65, 140], [40, 115],
+    [25, 90], [30, 65], [50, 45], [75, 45],
+    [95, 60], [115, 80], [135, 60], [155, 45],
+    [180, 45], [200, 65], [205, 90], [190, 115],
+    [165, 140], [140, 160], [115, 180],
+    [75, 85], [155, 85], [115, 115]
+  ];
+
+  points.forEach((point, index) => {
+    const star = document.createElement('span');
+    star.className = 'heart-star';
+    star.textContent = '✦';
+    star.style.left = point[0] + 'px';
+    star.style.top = point[1] + 'px';
+    star.style.animationDelay = (index * 0.12) + 's';
+    heart.appendChild(star);
+  });
+}
+</script>
+
+</body>
+</html>
